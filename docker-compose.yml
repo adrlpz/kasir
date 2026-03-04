@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  kasir1:
+    build: .
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    environment:
+      - VITE_SUPABASE_URL=${VITE_SUPABASE_URL}
+      - VITE_SUPABASE_ANON_KEY=${VITE_SUPABASE_ANON_KEY}
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
